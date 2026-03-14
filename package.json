@@ -1,0 +1,44 @@
+{
+  "name": "@striderlabs/mcp-usps",
+  "version": "1.0.0",
+  "description": "MCP server for USPS package tracking, location finding, and rate calculation",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-usps": "dist/index.js"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/index.js --external:playwright",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "usps",
+    "package-tracking",
+    "model-context-protocol"
+  ],
+  "author": "Strider Labs",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "playwright": "^1.40.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.19.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/striderlabs/mcp-usps"
+  }
+}
